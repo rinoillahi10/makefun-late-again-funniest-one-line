@@ -11,10 +11,13 @@ snoozing it.
 
 import os
 
-ENTRY = "My neighbour's parrot learned my alarm sound and has been snoozing it since Tuesday."
+ENTRY = "My neighbour's parrot learned my alarm sound and has been hitting snooze since Tuesday."
 
 
 def main() -> None:
+    # Gate: /output/entry.txt must be UTF-8 text of 1 to 159 characters.
+    if not 1 <= len(ENTRY) <= 159 or not ENTRY.strip():
+        raise SystemExit(f"entry invalid: {len(ENTRY)} characters")
     out_path = "/output/entry.txt"
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
